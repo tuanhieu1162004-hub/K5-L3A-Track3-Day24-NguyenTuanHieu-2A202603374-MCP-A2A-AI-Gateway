@@ -1,0 +1,964 @@
+[
+  {
+    "type": "RUN_STARTED",
+    "threadId": "thread_22daa2bc-9cc2-44b6-9f5c-21bfbacc73bf",
+    "runId": "run_7a6337b7-b877-43cf-8d50-e62964171aa9"
+  },
+  {
+    "type": "STATE_SNAPSHOT",
+    "snapshot": {
+      "status": "running",
+      "error": null,
+      "output": null,
+      "timeline": []
+    }
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "case_received",
+          "actor": "coordinator",
+          "occurred_at": "2026-12-10T10:49:35.705212Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_STARTED",
+    "stepName": "order-agent:1"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "order-agent",
+          "decision_code": "REQUEST_GET_ORDER",
+          "occurred_at": "2026-12-10T10:49:41.495956Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "TOOL_CALL_START",
+    "toolCallId": "call_79ed77b737b84312a8fa038d4e768795",
+    "toolCallName": "get_order"
+  },
+  {
+    "type": "TOOL_CALL_ARGS",
+    "toolCallId": "call_79ed77b737b84312a8fa038d4e768795",
+    "delta": "{\"case_id\": \"L3A_MOCK_021\", \"order_id\": \"be8e82214fcaada34c6b645f54e20737\"}"
+  },
+  {
+    "type": "TOOL_CALL_END",
+    "toolCallId": "call_79ed77b737b84312a8fa038d4e768795"
+  },
+  {
+    "type": "TOOL_CALL_RESULT",
+    "messageId": "msg_10d9df8296634afe92e36be65ab6f808",
+    "toolCallId": "call_79ed77b737b84312a8fa038d4e768795",
+    "content": "{\"ok\": true, \"evidence_ref\": \"ev_MOCK_RrwsWJ1otCAoCVdXYCJzLN5yWrlqa9lf\", \"domain\": \"order\", \"found\": true, \"attempts\": 1}",
+    "role": "tool"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "tool_result_consumed",
+          "actor": "order-agent",
+          "tool_name": "get_order",
+          "evidence_refs": [
+            "ev_MOCK_RrwsWJ1otCAoCVdXYCJzLN5yWrlqa9lf"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.618314Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_FINISHED",
+    "stepName": "order-agent:1"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "order-agent",
+          "target": "coordinator",
+          "decision_code": "SOURCE_FOUND",
+          "evidence_refs": [
+            "ev_MOCK_RrwsWJ1otCAoCVdXYCJzLN5yWrlqa9lf"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.640758Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_STARTED",
+    "stepName": "shipment-agent:2"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "shipment-agent",
+          "decision_code": "REQUEST_GET_SHIPMENT",
+          "occurred_at": "2026-12-10T10:49:41.647609Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "TOOL_CALL_START",
+    "toolCallId": "call_e347203fce2c442090a3f671eb8b2082",
+    "toolCallName": "get_shipment"
+  },
+  {
+    "type": "TOOL_CALL_ARGS",
+    "toolCallId": "call_e347203fce2c442090a3f671eb8b2082",
+    "delta": "{\"case_id\": \"L3A_MOCK_021\", \"order_id\": \"be8e82214fcaada34c6b645f54e20737\"}"
+  },
+  {
+    "type": "TOOL_CALL_END",
+    "toolCallId": "call_e347203fce2c442090a3f671eb8b2082"
+  },
+  {
+    "type": "TOOL_CALL_RESULT",
+    "messageId": "msg_1213a46c56224dfdab339ae6dceca052",
+    "toolCallId": "call_e347203fce2c442090a3f671eb8b2082",
+    "content": "{\"ok\": true, \"evidence_ref\": \"ev_MOCK_x7M6ZRBybFnkL4kXYJxxjk9EBMUBpqP_\", \"domain\": \"shipment\", \"found\": true, \"attempts\": 1}",
+    "role": "tool"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "tool_result_consumed",
+          "actor": "shipment-agent",
+          "tool_name": "get_shipment",
+          "evidence_refs": [
+            "ev_MOCK_x7M6ZRBybFnkL4kXYJxxjk9EBMUBpqP_"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.725308Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_FINISHED",
+    "stepName": "shipment-agent:2"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "shipment-agent",
+          "target": "coordinator",
+          "decision_code": "SOURCE_FOUND",
+          "evidence_refs": [
+            "ev_MOCK_x7M6ZRBybFnkL4kXYJxxjk9EBMUBpqP_"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.731573Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_STARTED",
+    "stepName": "policy-agent:3"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "policy-agent",
+          "decision_code": "REQUEST_GET_POLICY",
+          "occurred_at": "2026-12-10T10:49:41.736716Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "TOOL_CALL_START",
+    "toolCallId": "call_6e9d59515e2c476589061350e63b5436",
+    "toolCallName": "get_policy"
+  },
+  {
+    "type": "TOOL_CALL_ARGS",
+    "toolCallId": "call_6e9d59515e2c476589061350e63b5436",
+    "delta": "{\"case_id\": \"L3A_MOCK_021\", \"topic\": \"data_sources\"}"
+  },
+  {
+    "type": "TOOL_CALL_END",
+    "toolCallId": "call_6e9d59515e2c476589061350e63b5436"
+  },
+  {
+    "type": "TOOL_CALL_RESULT",
+    "messageId": "msg_f1b90714854d49e9867ea2a6a5aa3de1",
+    "toolCallId": "call_6e9d59515e2c476589061350e63b5436",
+    "content": "{\"ok\": true, \"evidence_ref\": \"ev_MOCK_TwamLTHROlVBrXEALUAoOOgTYKS3MhDU\", \"domain\": \"policy\", \"found\": true, \"attempts\": 1}",
+    "role": "tool"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "tool_result_consumed",
+          "actor": "policy-agent",
+          "tool_name": "get_policy",
+          "evidence_refs": [
+            "ev_MOCK_TwamLTHROlVBrXEALUAoOOgTYKS3MhDU"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.826937Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_FINISHED",
+    "stepName": "policy-agent:3"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "policy-agent",
+          "target": "coordinator",
+          "decision_code": "SOURCE_FOUND",
+          "evidence_refs": [
+            "ev_MOCK_TwamLTHROlVBrXEALUAoOOgTYKS3MhDU"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.828614Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_STARTED",
+    "stepName": "policy-agent:4"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "policy-agent",
+          "decision_code": "REQUEST_GET_POLICY",
+          "occurred_at": "2026-12-10T10:49:41.832794Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "TOOL_CALL_START",
+    "toolCallId": "call_b37508581f2b43bba16376e01f4bd367",
+    "toolCallName": "get_policy"
+  },
+  {
+    "type": "TOOL_CALL_ARGS",
+    "toolCallId": "call_b37508581f2b43bba16376e01f4bd367",
+    "delta": "{\"case_id\": \"L3A_MOCK_021\", \"topic\": \"late_delivery\"}"
+  },
+  {
+    "type": "TOOL_CALL_END",
+    "toolCallId": "call_b37508581f2b43bba16376e01f4bd367"
+  },
+  {
+    "type": "TOOL_CALL_RESULT",
+    "messageId": "msg_b8e8521f56b0475ca25aef417169bb55",
+    "toolCallId": "call_b37508581f2b43bba16376e01f4bd367",
+    "content": "{\"ok\": true, \"evidence_ref\": \"ev_MOCK_4dRngvAYSdTa5ZFgxHmQuuAVxt0BgXGA\", \"domain\": \"policy\", \"found\": true, \"attempts\": 1}",
+    "role": "tool"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "tool_result_consumed",
+          "actor": "policy-agent",
+          "tool_name": "get_policy",
+          "evidence_refs": [
+            "ev_MOCK_4dRngvAYSdTa5ZFgxHmQuuAVxt0BgXGA"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.904101Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_FINISHED",
+    "stepName": "policy-agent:4"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "policy-agent",
+          "target": "coordinator",
+          "decision_code": "SOURCE_FOUND",
+          "evidence_refs": [
+            "ev_MOCK_4dRngvAYSdTa5ZFgxHmQuuAVxt0BgXGA"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.910767Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_STARTED",
+    "stepName": "order-agent:5"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "order-agent",
+          "decision_code": "REQUEST_GET_ORDER_ITEMS",
+          "occurred_at": "2026-12-10T10:49:41.913569Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "TOOL_CALL_START",
+    "toolCallId": "call_275620542e7f409bb83796b5751817be",
+    "toolCallName": "get_order_items"
+  },
+  {
+    "type": "TOOL_CALL_ARGS",
+    "toolCallId": "call_275620542e7f409bb83796b5751817be",
+    "delta": "{\"case_id\": \"L3A_MOCK_021\", \"order_id\": \"be8e82214fcaada34c6b645f54e20737\"}"
+  },
+  {
+    "type": "CUSTOM",
+    "name": "mcp_attempt",
+    "value": {
+      "toolCallId": "call_275620542e7f409bb83796b5751817be",
+      "toolName": "get_order_items",
+      "attempt": 1,
+      "status": "retrying",
+      "errorKind": "transient"
+    }
+  },
+  {
+    "type": "TOOL_CALL_END",
+    "toolCallId": "call_275620542e7f409bb83796b5751817be"
+  },
+  {
+    "type": "TOOL_CALL_RESULT",
+    "messageId": "msg_a58d996984644103ae0c3556e766fb4e",
+    "toolCallId": "call_275620542e7f409bb83796b5751817be",
+    "content": "{\"ok\": true, \"evidence_ref\": \"ev_MOCK_lpAwPjpgRz7KVUZclqEMENR6eLCMRLHW\", \"domain\": \"item\", \"found\": true, \"attempts\": 2}",
+    "role": "tool"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "tool_result_consumed",
+          "actor": "order-agent",
+          "tool_name": "get_order_items",
+          "evidence_refs": [
+            "ev_MOCK_lpAwPjpgRz7KVUZclqEMENR6eLCMRLHW"
+          ],
+          "occurred_at": "2026-12-10T10:49:42.536165Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_FINISHED",
+    "stepName": "order-agent:5"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "order-agent",
+          "target": "coordinator",
+          "decision_code": "SOURCE_FOUND",
+          "evidence_refs": [
+            "ev_MOCK_lpAwPjpgRz7KVUZclqEMENR6eLCMRLHW"
+          ],
+          "occurred_at": "2026-12-10T10:49:42.538828Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_STARTED",
+    "stepName": "verifier:6"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "verifier",
+          "decision_code": "CHECK_DRAFT",
+          "evidence_refs": [
+            "ev_MOCK_RrwsWJ1otCAoCVdXYCJzLN5yWrlqa9lf",
+            "ev_MOCK_x7M6ZRBybFnkL4kXYJxxjk9EBMUBpqP_",
+            "ev_MOCK_TwamLTHROlVBrXEALUAoOOgTYKS3MhDU",
+            "ev_MOCK_4dRngvAYSdTa5ZFgxHmQuuAVxt0BgXGA",
+            "ev_MOCK_lpAwPjpgRz7KVUZclqEMENR6eLCMRLHW"
+          ],
+          "occurred_at": "2026-12-10T10:49:42.545026Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "verification_completed",
+          "actor": "verifier",
+          "decision_code": "PASS",
+          "evidence_refs": [
+            "ev_MOCK_RrwsWJ1otCAoCVdXYCJzLN5yWrlqa9lf",
+            "ev_MOCK_x7M6ZRBybFnkL4kXYJxxjk9EBMUBpqP_",
+            "ev_MOCK_TwamLTHROlVBrXEALUAoOOgTYKS3MhDU",
+            "ev_MOCK_4dRngvAYSdTa5ZFgxHmQuuAVxt0BgXGA",
+            "ev_MOCK_lpAwPjpgRz7KVUZclqEMENR6eLCMRLHW"
+          ],
+          "occurred_at": "2026-12-10T10:49:42.548612Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STEP_FINISHED",
+    "stepName": "verifier:6"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "verifier",
+          "target": "coordinator",
+          "decision_code": "VERIFIED",
+          "occurred_at": "2026-12-10T10:49:42.551177Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "add",
+        "path": "/timeline/-",
+        "value": {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "case_finalized",
+          "actor": "coordinator",
+          "occurred_at": "2026-12-10T10:49:42.617940Z"
+        }
+      }
+    ]
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "replace",
+        "path": "/output",
+        "value": {
+          "schema_version": "day24-l3a-output-v2",
+          "case_id": "L3A_MOCK_021",
+          "assessment": {
+            "primary_issue": "late_delivery_logistics",
+            "case_status": "action_required",
+            "confidence": 0.95
+          },
+          "affected_entities": {
+            "order_ids": [
+              "be8e82214fcaada34c6b645f54e20737"
+            ],
+            "item_ids": [
+              "be8e82214fcaada34c6b645f54e20737#1"
+            ],
+            "seller_ids": [
+              "f214d28e8d8e3ef068748498ccc2f813"
+            ],
+            "payment_references": [],
+            "shipment_ids": [
+              "shp_e7b02ba14ca27a5b"
+            ]
+          },
+          "root_cause_analysis": {
+            "ranked_causes": [
+              {
+                "cause_code": "LATE_DELIVERY_LOGISTICS",
+                "rank": 1
+              }
+            ],
+            "responsible_parties": [
+              {
+                "party_type": "logistics_provider",
+                "party_id": "carrier_loggi"
+              }
+            ]
+          },
+          "evidence_refs": [
+            "ev_MOCK_RrwsWJ1otCAoCVdXYCJzLN5yWrlqa9lf",
+            "ev_MOCK_x7M6ZRBybFnkL4kXYJxxjk9EBMUBpqP_",
+            "ev_MOCK_TwamLTHROlVBrXEALUAoOOgTYKS3MhDU",
+            "ev_MOCK_4dRngvAYSdTa5ZFgxHmQuuAVxt0BgXGA",
+            "ev_MOCK_lpAwPjpgRz7KVUZclqEMENR6eLCMRLHW"
+          ],
+          "data_conflicts": [
+            {
+              "field": "delivered_at",
+              "sources": [
+                "order",
+                "shipment"
+              ],
+              "selected_source": "shipment",
+              "resolution_code": "CARRIER_TRACKING_AUTHORITATIVE"
+            }
+          ],
+          "financial_resolution": {
+            "currency": "BRL",
+            "recommended_refund_brl": 14.1,
+            "refund_lines": [
+              {
+                "reason_code": "LATE_DELIVERY_FREIGHT",
+                "amount_brl": 14.1,
+                "entity_id": "be8e82214fcaada34c6b645f54e20737"
+              }
+            ]
+          },
+          "resolution_actions": [
+            "REFUND_FREIGHT"
+          ]
+        }
+      },
+      {
+        "op": "replace",
+        "path": "/status",
+        "value": "done"
+      }
+    ]
+  },
+  {
+    "type": "TEXT_MESSAGE_START",
+    "messageId": "msg_19a8e310f42f43d19c662ff3fb0b307a",
+    "role": "assistant"
+  },
+  {
+    "type": "TEXT_MESSAGE_CONTENT",
+    "messageId": "msg_19a8e310f42f43d19c662ff3fb0b307a",
+    "delta": "L3A_MOCK_021: late_delivery_logistics; confidence 0.95. Case L3A_MOCK_021: đề xuất hoàn 14.10 BRL; trạng thái action_required."
+  },
+  {
+    "type": "TEXT_MESSAGE_END",
+    "messageId": "msg_19a8e310f42f43d19c662ff3fb0b307a"
+  },
+  {
+    "type": "RUN_FINISHED",
+    "threadId": "thread_22daa2bc-9cc2-44b6-9f5c-21bfbacc73bf",
+    "runId": "run_7a6337b7-b877-43cf-8d50-e62964171aa9"
+  },
+  {
+    "type": "RUN_STARTED",
+    "threadId": "thread_22daa2bc-9cc2-44b6-9f5c-21bfbacc73bf",
+    "runId": "run_e5974ea9-890b-4f18-a980-08cf975e7853"
+  },
+  {
+    "type": "STATE_SNAPSHOT",
+    "snapshot": {
+      "status": "running",
+      "error": null,
+      "output": {
+        "schema_version": "day24-l3a-output-v2",
+        "case_id": "L3A_MOCK_021",
+        "assessment": {
+          "primary_issue": "late_delivery_logistics",
+          "case_status": "action_required",
+          "confidence": 0.95
+        },
+        "affected_entities": {
+          "order_ids": [
+            "be8e82214fcaada34c6b645f54e20737"
+          ],
+          "item_ids": [
+            "be8e82214fcaada34c6b645f54e20737#1"
+          ],
+          "seller_ids": [
+            "f214d28e8d8e3ef068748498ccc2f813"
+          ],
+          "payment_references": [],
+          "shipment_ids": [
+            "shp_e7b02ba14ca27a5b"
+          ]
+        },
+        "root_cause_analysis": {
+          "ranked_causes": [
+            {
+              "cause_code": "LATE_DELIVERY_LOGISTICS",
+              "rank": 1
+            }
+          ],
+          "responsible_parties": [
+            {
+              "party_type": "logistics_provider",
+              "party_id": "carrier_loggi"
+            }
+          ]
+        },
+        "evidence_refs": [
+          "ev_MOCK_RrwsWJ1otCAoCVdXYCJzLN5yWrlqa9lf",
+          "ev_MOCK_x7M6ZRBybFnkL4kXYJxxjk9EBMUBpqP_",
+          "ev_MOCK_TwamLTHROlVBrXEALUAoOOgTYKS3MhDU",
+          "ev_MOCK_4dRngvAYSdTa5ZFgxHmQuuAVxt0BgXGA",
+          "ev_MOCK_lpAwPjpgRz7KVUZclqEMENR6eLCMRLHW"
+        ],
+        "data_conflicts": [
+          {
+            "field": "delivered_at",
+            "sources": [
+              "order",
+              "shipment"
+            ],
+            "selected_source": "shipment",
+            "resolution_code": "CARRIER_TRACKING_AUTHORITATIVE"
+          }
+        ],
+        "financial_resolution": {
+          "currency": "BRL",
+          "recommended_refund_brl": 14.1,
+          "refund_lines": [
+            {
+              "reason_code": "LATE_DELIVERY_FREIGHT",
+              "amount_brl": 14.1,
+              "entity_id": "be8e82214fcaada34c6b645f54e20737"
+            }
+          ]
+        },
+        "resolution_actions": [
+          "REFUND_FREIGHT"
+        ]
+      },
+      "timeline": [
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "case_received",
+          "actor": "coordinator",
+          "occurred_at": "2026-12-10T10:49:35.705212Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "order-agent",
+          "decision_code": "REQUEST_GET_ORDER",
+          "occurred_at": "2026-12-10T10:49:41.495956Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "tool_result_consumed",
+          "actor": "order-agent",
+          "tool_name": "get_order",
+          "evidence_refs": [
+            "ev_MOCK_RrwsWJ1otCAoCVdXYCJzLN5yWrlqa9lf"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.618314Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "order-agent",
+          "target": "coordinator",
+          "decision_code": "SOURCE_FOUND",
+          "evidence_refs": [
+            "ev_MOCK_RrwsWJ1otCAoCVdXYCJzLN5yWrlqa9lf"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.640758Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "shipment-agent",
+          "decision_code": "REQUEST_GET_SHIPMENT",
+          "occurred_at": "2026-12-10T10:49:41.647609Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "tool_result_consumed",
+          "actor": "shipment-agent",
+          "tool_name": "get_shipment",
+          "evidence_refs": [
+            "ev_MOCK_x7M6ZRBybFnkL4kXYJxxjk9EBMUBpqP_"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.725308Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "shipment-agent",
+          "target": "coordinator",
+          "decision_code": "SOURCE_FOUND",
+          "evidence_refs": [
+            "ev_MOCK_x7M6ZRBybFnkL4kXYJxxjk9EBMUBpqP_"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.731573Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "policy-agent",
+          "decision_code": "REQUEST_GET_POLICY",
+          "occurred_at": "2026-12-10T10:49:41.736716Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "tool_result_consumed",
+          "actor": "policy-agent",
+          "tool_name": "get_policy",
+          "evidence_refs": [
+            "ev_MOCK_TwamLTHROlVBrXEALUAoOOgTYKS3MhDU"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.826937Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "policy-agent",
+          "target": "coordinator",
+          "decision_code": "SOURCE_FOUND",
+          "evidence_refs": [
+            "ev_MOCK_TwamLTHROlVBrXEALUAoOOgTYKS3MhDU"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.828614Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "policy-agent",
+          "decision_code": "REQUEST_GET_POLICY",
+          "occurred_at": "2026-12-10T10:49:41.832794Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "tool_result_consumed",
+          "actor": "policy-agent",
+          "tool_name": "get_policy",
+          "evidence_refs": [
+            "ev_MOCK_4dRngvAYSdTa5ZFgxHmQuuAVxt0BgXGA"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.904101Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "policy-agent",
+          "target": "coordinator",
+          "decision_code": "SOURCE_FOUND",
+          "evidence_refs": [
+            "ev_MOCK_4dRngvAYSdTa5ZFgxHmQuuAVxt0BgXGA"
+          ],
+          "occurred_at": "2026-12-10T10:49:41.910767Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "order-agent",
+          "decision_code": "REQUEST_GET_ORDER_ITEMS",
+          "occurred_at": "2026-12-10T10:49:41.913569Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "tool_result_consumed",
+          "actor": "order-agent",
+          "tool_name": "get_order_items",
+          "evidence_refs": [
+            "ev_MOCK_lpAwPjpgRz7KVUZclqEMENR6eLCMRLHW"
+          ],
+          "occurred_at": "2026-12-10T10:49:42.536165Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "order-agent",
+          "target": "coordinator",
+          "decision_code": "SOURCE_FOUND",
+          "evidence_refs": [
+            "ev_MOCK_lpAwPjpgRz7KVUZclqEMENR6eLCMRLHW"
+          ],
+          "occurred_at": "2026-12-10T10:49:42.538828Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "task_assigned",
+          "actor": "coordinator",
+          "target": "verifier",
+          "decision_code": "CHECK_DRAFT",
+          "evidence_refs": [
+            "ev_MOCK_RrwsWJ1otCAoCVdXYCJzLN5yWrlqa9lf",
+            "ev_MOCK_x7M6ZRBybFnkL4kXYJxxjk9EBMUBpqP_",
+            "ev_MOCK_TwamLTHROlVBrXEALUAoOOgTYKS3MhDU",
+            "ev_MOCK_4dRngvAYSdTa5ZFgxHmQuuAVxt0BgXGA",
+            "ev_MOCK_lpAwPjpgRz7KVUZclqEMENR6eLCMRLHW"
+          ],
+          "occurred_at": "2026-12-10T10:49:42.545026Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "verification_completed",
+          "actor": "verifier",
+          "decision_code": "PASS",
+          "evidence_refs": [
+            "ev_MOCK_RrwsWJ1otCAoCVdXYCJzLN5yWrlqa9lf",
+            "ev_MOCK_x7M6ZRBybFnkL4kXYJxxjk9EBMUBpqP_",
+            "ev_MOCK_TwamLTHROlVBrXEALUAoOOgTYKS3MhDU",
+            "ev_MOCK_4dRngvAYSdTa5ZFgxHmQuuAVxt0BgXGA",
+            "ev_MOCK_lpAwPjpgRz7KVUZclqEMENR6eLCMRLHW"
+          ],
+          "occurred_at": "2026-12-10T10:49:42.548612Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "handoff",
+          "actor": "verifier",
+          "target": "coordinator",
+          "decision_code": "VERIFIED",
+          "occurred_at": "2026-12-10T10:49:42.551177Z"
+        },
+        {
+          "case_id": "L3A_MOCK_021",
+          "event_type": "case_finalized",
+          "actor": "coordinator",
+          "occurred_at": "2026-12-10T10:49:42.617940Z"
+        }
+      ]
+    }
+  },
+  {
+    "type": "TEXT_MESSAGE_START",
+    "messageId": "msg_613158aa0f6d4506be187e26e0c7ef4f",
+    "role": "assistant"
+  },
+  {
+    "type": "TEXT_MESSAGE_CONTENT",
+    "messageId": "msg_613158aa0f6d4506be187e26e0c7ef4f",
+    "delta": "Case L3A_MOCK_021: đề xuất hoàn 14.10 BRL; trạng thái action_required."
+  },
+  {
+    "type": "TEXT_MESSAGE_END",
+    "messageId": "msg_613158aa0f6d4506be187e26e0c7ef4f"
+  },
+  {
+    "type": "STATE_DELTA",
+    "delta": [
+      {
+        "op": "replace",
+        "path": "/status",
+        "value": "done"
+      }
+    ]
+  },
+  {
+    "type": "RUN_FINISHED",
+    "threadId": "thread_22daa2bc-9cc2-44b6-9f5c-21bfbacc73bf",
+    "runId": "run_e5974ea9-890b-4f18-a980-08cf975e7853"
+  }
+]

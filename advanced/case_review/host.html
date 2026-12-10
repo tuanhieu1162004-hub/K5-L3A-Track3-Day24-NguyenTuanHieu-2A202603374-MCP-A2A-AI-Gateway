@@ -1,0 +1,27 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case Review · MCP Apps</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172943;font:14px/1.6 system-ui,sans-serif}header{padding:22px 36px;background:#132b50;color:white;display:flex;justify-content:space-between;align-items:center}h1{font-size:22px;margin:0}small{color:#b5c8e7}.wrap{max-width:1240px;margin:24px auto;padding:0 22px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:white;padding:18px;border:1px solid #dce4ef;border-radius:14px}select,button{font:inherit;padding:10px 14px;border:1px solid #c7d3e3;border-radius:8px}button{background:#183f85;color:white;cursor:pointer}select{min-width:280px}.muted{color:#62738a}.row{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}.chip{padding:5px 12px;border-radius:18px;background:#e1ebfa;color:#234b81}iframe{width:100%;border:1px solid #dce4ef;border-radius:14px;min-height:720px;background:white}#error{color:#ad352f;white-space:pre-wrap}#status{font-size:12px}
+</style></head><body><header><div><small>DAY 24 / HUMAN REVIEW</small><h1>Case Review</h1></div><div>MCP Apps <small>· stable 2026-01-26</small></div></header>
+<main class="wrap"><div class="toolbar"><label for="cases">Case cần duyệt</label><select id="cases" aria-label="Case cần duyệt"></select><button id="review">Mở kết quả</button><span id="status" class="muted">Đang tải…</span></div>
+<div class="row"><span id="review-count" class="chip">Đã duyệt 0 case</span><span id="flag-count" class="chip">0 đánh dấu</span><span class="muted">Kết quả gốc chỉ đọc</span></div><div id="history" class="row"></div><p id="error" role="alert"></p><iframe id="sandbox" src="/sandbox" sandbox="allow-scripts" title="MCP Apps sandbox"></iframe></main>
+<script>
+const el=id=>document.getElementById(id),frame=el('sandbox'),seen=new Set();let ready=false,current=null;
+const post=(method,params)=>frame.contentWindow.postMessage({jsonrpc:'2.0',method,params},'*');
+async function tool(surface,name,args={}){const response=await fetch(`/api/${surface}-tool`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,arguments:args})});const result=await response.json();if(!response.ok)throw new Error(result.error||'Lỗi host');if(result.isError)throw new Error(result.content?.[0]?.text||'Tool thất bại');return result}
+async function flags(){const result=await tool('model','list_flagged');el('flag-count').textContent=`${result.structuredContent.flags.length} đánh dấu`}
+function deliver(){if(ready&&current){post('ui/notifications/tool-input',{arguments:{case_id:current.structuredContent.case_id}});post('ui/notifications/tool-result',current)}}
+async function review(){el('error').textContent='';el('review').disabled=true;try{current=await tool('model','review_case',{case_id:el('cases').value});seen.add(el('cases').value);el('review-count').textContent=`Đã duyệt ${seen.size} case`;el('history').replaceChildren();for(const id of seen){const chip=document.createElement('span');chip.className='chip';chip.textContent=id;el('history').append(chip)}deliver()}catch(error){el('error').textContent=error.message}finally{el('review').disabled=false}}
+window.addEventListener('message',async event=>{
+ if(event.source!==frame.contentWindow||event.data?.jsonrpc!=='2.0')return;
+ const message=event.data;const reply=value=>frame.contentWindow.postMessage({jsonrpc:'2.0',id:message.id,...value},'*');
+ try{
+  if(message.method==='ui/notifications/sandbox-proxy-ready'){const response=await fetch('/api/resource');const resource=await response.json();post('ui/notifications/sandbox-resource-ready',{html:resource.html,sandbox:'allow-scripts'})}
+  else if(message.method==='ui/initialize'){reply({result:{protocolVersion:'2026-01-26',hostInfo:{name:'day24-local-host',version:'1.0.0'},hostCapabilities:{serverTools:{},serverResources:{}},hostContext:{theme:'light',displayMode:'inline',locale:'vi-VN',timeZone:'Asia/Ho_Chi_Minh'}}})}
+  else if(message.method==='ui/notifications/initialized'){ready=true;el('status').textContent='Đã kết nối UI trong sandbox';deliver()}
+  else if(message.method==='tools/call'){if(!ready)throw new Error('UI chưa initialize');reply({result:await tool('app',message.params.name,message.params.arguments)});await flags()}
+  else if(message.method==='ui/notifications/size-changed'){const height=Math.min(5000,Math.max(720,Number(message.params.height)||720));if(Math.abs(frame.clientHeight-height)>2)frame.style.height=`${height}px`}
+  else if(message.id!==undefined)reply({error:{code:-32601,message:'Method not supported by this local host'}});
+ }catch(error){if(message.id!==undefined)reply({error:{code:-32000,message:error.message}});else el('error').textContent=error.message}
+});
+el('review').addEventListener('click',review);
+(async()=>{try{const result=await tool('model','list_cases');for(const row of result.structuredContent.cases){const option=document.createElement('option');option.value=row.case_id;option.textContent=`${row.case_id} · ${row.primary_issue}`;el('cases').append(option)}await flags();if(el('cases').options.length)await review()}catch(error){el('error').textContent=error.message}})();
+</script></body></html>

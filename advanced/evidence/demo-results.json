@@ -1,0 +1,23 @@
+{
+  "fault_rate": 0.05,
+  "reviewed_cases": [
+    "L3A_MOCK_001",
+    "L3A_MOCK_007",
+    "L3A_MOCK_021"
+  ],
+  "investigation_attempts": [
+    {
+      "demo_run": 1,
+      "status": "done",
+      "retries": 1
+    }
+  ],
+  "flag_status": "Đánh dấu đã có, không tạo trùng.",
+  "flag_case": "L3A_MOCK_021",
+  "successful_demo_retries": 1,
+  "tool_calls": 5,
+  "chat_answer": "Case L3A_MOCK_021: đề xuất hoàn 14.10 BRL; trạng thái action_required.",
+  "timeline_events": 20,
+  "browser_errors": [],
+  "submission_artifacts_unchanged": true
+}
